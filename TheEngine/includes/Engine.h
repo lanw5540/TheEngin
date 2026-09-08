@@ -12,7 +12,11 @@ namespace homer {
 		void Render();
 		void ShutDown();
 		void Exit();
+		void Sleep(Uint32 ms);
 	private:
+		float m_Fps = 60;
+		float msPerFrame;
+		float elapsed;
 		bool m_IsRunning = false;
 		bool m_IsInit = false;
 		SDL_Renderer* _renderer;

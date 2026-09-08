@@ -40,6 +40,9 @@ void homer::Engine::Start() {
 
 	m_IsRunning = true;
 	clock_t _end = clock();
+
+	msPerFrame = 1000 / m_Fps;
+
 	while (m_IsRunning) {
 		clock_t _start = clock();
 		float dt = ((_start - _end) * 0.001f);
@@ -47,6 +50,11 @@ void homer::Engine::Start() {
 		Update(dt);
 		Render();
 
+		
+		elapsed = clock() - _start;
+		if (elapsed < msPerFrame) {
+			Sleep(msPerFrame - elapsed);
+		}
 		_end = _start;
 	}
 	ShutDown();
@@ -91,3 +99,8 @@ void homer::Engine::ShutDown() {
 void homer::Engine::Exit(){
 	m_IsRunning = false;
 }
+
+void homer::Engine::Sleep(Uint32 ms) {
+	SDL_Delay(ms);
+}
+
