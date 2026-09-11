@@ -1,5 +1,6 @@
-struct SDL_Window;
-struct SDL_Renderer;
+#pragma once
+#include "IGfx.h"
+
 namespace homer {
 
 	class Engine final{
@@ -12,10 +13,14 @@ namespace homer {
 		void Render();
 		void ShutDown();
 		void Exit();
+		void Sleep(float ms);
 	private:
+		float m_Fps = 60;
+		float msPerFrame;
+		float elapsed;
 		bool m_IsRunning = false;
 		bool m_IsInit = false;
-		SDL_Renderer* _renderer;
-		SDL_Window* _window;
+		
+		IGfx* m_gfx;
 	};
 }

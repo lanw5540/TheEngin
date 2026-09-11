@@ -1,30 +1,15 @@
-#include "SDL.h"
+#include "SDL.h" // a enlever
 #include "time.h"
+#include "SDLGfx.h"
 #include "Engine.h"
 
+
 bool homer::Engine::Init(const char* title, int w, int h) {
-	
-	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) {
-		SDL_Log(SDL_GetError());
+
+	m_gfx = new SDLGfx();
+	if (!m_gfx->Init(title, w, h)) {
 		return false;
 	}
-	int x = SDL_WINDOWPOS_CENTERED;
-	int y = SDL_WINDOWPOS_CENTERED;
-	uint32_t flag = SDL_WINDOW_TOOLTIP;
-
-	_window = SDL_CreateWindow(title, x, y, w, h, flag);
-	if (!_window) {
-		SDL_Log(SDL_GetError());
-		return false;
-	}
-
-	_renderer = SDL_CreateRenderer(_window,-1,SDL_RENDERER_ACCELERATED);
-
-	if (!_renderer) {
-		SDL_Log(SDL_GetError());
-		return false;
-	}
-
 
 
 	m_IsInit = true;
@@ -40,6 +25,9 @@ void homer::Engine::Start() {
 
 	m_IsRunning = true;
 	clock_t _end = clock();
+
+	msPerFrame = 1000 / m_Fps;
+
 	while (m_IsRunning) {
 		clock_t _start = clock();
 		float dt = ((_start - _end) * 0.001f);
@@ -47,6 +35,11 @@ void homer::Engine::Start() {
 		Update(dt);
 		Render();
 
+		
+		elapsed = clock() - _start;
+		if (elapsed < msPerFrame) {
+			Sleep(msPerFrame - elapsed);
+		}
 		_end = _start;
 	}
 	ShutDown();
@@ -68,7 +61,7 @@ void homer::Engine::Update(float dt) {
 }
 
 void homer::Engine::Render() {
-	SDL_SetRenderDrawColor(_renderer, 0, 0, 0, 255);
+	/*SDL_SetRenderDrawColor(_renderer, 0, 0, 0, 255);
 	SDL_RenderClear(_renderer);
 	SDL_Rect get_rekt = { 0 };
 		get_rekt.x = 42;
@@ -79,15 +72,20 @@ void homer::Engine::Render() {
 		SDL_SetRenderDrawColor(_renderer, 255, 0, 0, 255);
 
 		SDL_RenderDrawRect(_renderer, &get_rekt);
-		SDL_RenderPresent(_renderer);
+		SDL_RenderPresent(_renderer);*/
 }
 
 void homer::Engine::ShutDown() {
-	SDL_DestroyRenderer(_renderer);
-	SDL_DestroyWindow(_window);
-	SDL_Quit();
+	m_gfx->Shutdown();
+	delete m_gfx;
+	m_gfx = nullptr;
 }
 
 void homer::Engine::Exit(){
 	m_IsRunning = false;
 }
+
+void homer::Engine::Sleep(float ms) {
+	SDL_Delay(ms);
+}
+

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemGroup>
+		<Filter Include="Pacman">
+			<UniqueIdentifier>{6EC2AF0E-B4BF-4E22-AD12-1E2296D8C1E2}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Pacman\sources">
+			<UniqueIdentifier>{4AD92AC1-5EEF-437E-A5BF-DABB72BE182A}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="TheEngine">
+			<UniqueIdentifier>{49E7C23F-C068-4731-B5E0-395457E7517D}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="TheEngine\includes">
+			<UniqueIdentifier>{015422AA-E320-4C21-94A9-9E03C8D2A2B4}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="TheEngine\sources">
+			<UniqueIdentifier>{3641636E-7035-4AD8-B62A-3AA6F5083D72}</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="..\TheEngine\includes\Color.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\Engine.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\IGfx.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\SDLGfx.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="..\Pacman\sources\main.cpp">
+			<Filter>Pacman\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\Color.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\Engine.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\IGfx.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\SDLGfx.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+</Project>
