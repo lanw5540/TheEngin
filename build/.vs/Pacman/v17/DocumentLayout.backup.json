@@ -3,19 +3,16 @@
   "WorkspaceRootPath": "D:\\WilliamL\\EnginDeJeu\\Homer\\build\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{510DB289-0962-4C16-B2F6-1AA186EA951A}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\Engine.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{0CC334DC-F62E-4485-84C4-A82B2E766C36}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\IProcessInput.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{510DB289-0962-4C16-B2F6-1AA186EA951A}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\SDLGfx.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{0CC334DC-F62E-4485-84C4-A82B2E766C36}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\SDLGfx.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{510DB289-0962-4C16-B2F6-1AA186EA951A}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\IGfx.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{9137366D-8E49-4024-BAA9-6790D8B3E079}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\SDLGfx.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{510DB289-0962-4C16-B2F6-1AA186EA951A}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\Engine.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{510DB289-0962-4C16-B2F6-1AA186EA951A}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\SDLGfx.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{0CC334DC-F62E-4485-84C4-A82B2E766C36}|Pacman.vcxproj|D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\SDLGfx.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -25,21 +22,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "IGfx.h",
-              "DocumentMoniker": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\IGfx.h",
-              "RelativeDocumentMoniker": "..\\TheEngine\\includes\\IGfx.h",
-              "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\IGfx.h",
-              "RelativeToolTip": "..\\TheEngine\\includes\\IGfx.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-09-11T18:21:06.939Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
@@ -48,49 +32,48 @@
               "RelativeDocumentMoniker": "..\\TheEngine\\includes\\SDLGfx.h",
               "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\SDLGfx.h",
               "RelativeToolTip": "..\\TheEngine\\includes\\SDLGfx.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-09-11T18:16:55.282Z",
+              "WhenOpened": "2026-09-11T19:38:22.152Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Engine.h",
-              "DocumentMoniker": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\Engine.h",
-              "RelativeDocumentMoniker": "..\\TheEngine\\includes\\Engine.h",
-              "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\Engine.h",
-              "RelativeToolTip": "..\\TheEngine\\includes\\Engine.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAOAAAAAAAAAA==",
+              "Title": "IProcessInput.h",
+              "DocumentMoniker": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\IProcessInput.h",
+              "RelativeDocumentMoniker": "..\\TheEngine\\includes\\IProcessInput.h",
+              "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\IProcessInput.h",
+              "RelativeToolTip": "..\\TheEngine\\includes\\IProcessInput.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-09-11T18:16:06.128Z",
+              "WhenOpened": "2026-09-11T19:37:36.163Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Engine.cpp",
-              "DocumentMoniker": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\Engine.cpp",
-              "RelativeDocumentMoniker": "..\\TheEngine\\sources\\Engine.cpp",
-              "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\Engine.cpp",
-              "RelativeToolTip": "..\\TheEngine\\sources\\Engine.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-09-11T18:15:56.835Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
               "Title": "SDLGfx.cpp",
               "DocumentMoniker": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\SDLGfx.cpp",
               "RelativeDocumentMoniker": "..\\TheEngine\\sources\\SDLGfx.cpp",
               "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\sources\\SDLGfx.cpp",
               "RelativeToolTip": "..\\TheEngine\\sources\\SDLGfx.cpp",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAACoAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-09-11T18:08:31.126Z",
+              "WhenOpened": "2026-09-11T19:37:18.081Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SDLGfx.h",
+              "DocumentMoniker": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\SDLGfx.h",
+              "RelativeDocumentMoniker": "..\\TheEngine\\includes\\SDLGfx.h",
+              "ToolTip": "D:\\WilliamL\\EnginDeJeu\\Homer\\TheEngine\\includes\\SDLGfx.h",
+              "RelativeToolTip": "..\\TheEngine\\includes\\SDLGfx.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-09-11T18:36:02.032Z"
             }
           ]
         }

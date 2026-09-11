@@ -61,6 +61,7 @@ void homer::Engine::Update(float dt) {
 }
 
 void homer::Engine::Render() {
+	
 	/*SDL_SetRenderDrawColor(_renderer, 0, 0, 0, 255);
 	SDL_RenderClear(_renderer);
 	SDL_Rect get_rekt = { 0 };

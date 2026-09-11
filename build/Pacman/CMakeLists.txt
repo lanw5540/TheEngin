@@ -17,11 +17,14 @@ set(SOURCE_FILES
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/Color.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/Engine.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/IGfx.h"
+  "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/IProcessInput.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/SDLGfx.h"
+  "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/SDLProcessInput.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/Color.cpp"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/Engine.cpp"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/IGfx.cpp"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/SDLGfx.cpp"
+  "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/SDLProcessInput.cpp"
 )
 add_executable(Pacman ${SOURCE_FILES})
 target_link_libraries(Pacman

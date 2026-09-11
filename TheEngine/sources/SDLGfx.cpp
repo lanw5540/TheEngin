@@ -37,11 +37,11 @@ void SDLGfx::Shutdown(){
 }
 
 void SDLGfx::SetColor(const Color& color){
-
+	
 }
 
 void SDLGfx::Clear(){
-
+	SDL_RenderClear(m_renderer);
 }
 
 void SDLGfx::Present(){
@@ -49,5 +49,14 @@ void SDLGfx::Present(){
 }
 
 void SDLGfx::DrawRect(float x, float y, float w, float h, const Color& color){
+	SDL_Rect get_rekt = { 0 };
+	get_rekt.x = 42;
+	get_rekt.y = 420;
+	get_rekt.w = 100;
+	get_rekt.h = 100;
 
+	SDL_SetRenderDrawColor(m_renderer, 255, 0, 0, 255);
+
+	SDL_RenderDrawRect(m_renderer, &get_rekt);
+	SDL_RenderPresent(m_renderer);
 }
