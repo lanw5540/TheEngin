@@ -2,11 +2,12 @@
 #include "time.h"
 #include "SDLGfx.h"
 #include "Engine.h"
-
+#include "SDLInput.h"
 
 bool homer::Engine::Init(const char* title, int w, int h) {
 
 	m_gfx = new SDLGfx();
+	m_inputProcess = new SDLInput();
 	if (!m_gfx->Init(title, w, h)) {
 		return false;
 	}
@@ -31,7 +32,7 @@ void homer::Engine::Start() {
 	while (m_IsRunning) {
 		clock_t _start = clock();
 		float dt = ((_start - _end) * 0.001f);
-		ProcessInput();
+		//ProcessInput();
 		Update(dt);
 		Render();
 
@@ -46,15 +47,17 @@ void homer::Engine::Start() {
 }
 
 void homer::Engine::ProcessInput() {
-	SDL_Event _event;
+	/*SDL_Event _event;
 	while (SDL_PollEvent(&_event)) {
 		switch (_event.type) {
 		case SDL_QUIT:
 			Exit();
 			break;
 		}
-	}
+	}*/
 }
+
+
 
 void homer::Engine::Update(float dt) {
 

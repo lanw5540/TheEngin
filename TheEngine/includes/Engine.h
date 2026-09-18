@@ -1,5 +1,6 @@
 #pragma once
 #include "IGfx.h"
+#include "IInput.h"
 
 namespace homer {
 
@@ -22,5 +23,6 @@ namespace homer {
 		bool m_IsInit = false;
 		
 		IGfx* m_gfx;
+		IInput* m_inputProcess;
 	};
 }

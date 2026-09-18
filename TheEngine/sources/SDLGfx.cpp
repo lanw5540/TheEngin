@@ -1,5 +1,6 @@
 #include "SDLGfx.h"
 #include "SDL.h"
+
 int SDLGfx::Init(const char* title, int w, int h){
 
 

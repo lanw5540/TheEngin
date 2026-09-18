@@ -2,19 +2,19 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Pacman">
-      <UniqueIdentifier>{67C51EBA-C6C0-4FA0-969E-0D4F9D15AE67}</UniqueIdentifier>
+      <UniqueIdentifier>{71682301-7469-4DC6-900F-D2C1BFD670FF}</UniqueIdentifier>
     </Filter>
     <Filter Include="Pacman\sources">
-      <UniqueIdentifier>{A94A22F2-DF7A-4F6F-8D95-F3E924BDBE48}</UniqueIdentifier>
+      <UniqueIdentifier>{7901F947-70B3-4CD0-BF32-D2BC70EFD33F}</UniqueIdentifier>
     </Filter>
     <Filter Include="TheEngine">
-      <UniqueIdentifier>{C8BC4E5E-D3D6-4B88-93CB-5C95046E7CBE}</UniqueIdentifier>
+      <UniqueIdentifier>{8348986D-5CC6-467D-932C-919EEC43DCE4}</UniqueIdentifier>
     </Filter>
     <Filter Include="TheEngine\includes">
-      <UniqueIdentifier>{149F0C0C-38C0-4839-AA38-DFB05D1FACA9}</UniqueIdentifier>
+      <UniqueIdentifier>{F9CFDF4D-7CC6-436C-9EF1-B80FB4A9325D}</UniqueIdentifier>
     </Filter>
     <Filter Include="TheEngine\sources">
-      <UniqueIdentifier>{3962E761-D86A-4D14-833E-32EF485E44C8}</UniqueIdentifier>
+      <UniqueIdentifier>{48B01645-975E-4D17-8ACC-CFEB7CC8F312}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -27,13 +27,13 @@
     <ClInclude Include="..\TheEngine\includes\IGfx.h">
       <Filter>TheEngine\includes</Filter>
     </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\IProcessInput.h">
+    <ClInclude Include="..\TheEngine\includes\IInput.h">
       <Filter>TheEngine\includes</Filter>
     </ClInclude>
     <ClInclude Include="..\TheEngine\includes\SDLGfx.h">
       <Filter>TheEngine\includes</Filter>
     </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\SDLProcessInput.h">
+    <ClInclude Include="..\TheEngine\includes\SDLInput.h">
       <Filter>TheEngine\includes</Filter>
     </ClInclude>
   </ItemGroup>
@@ -47,10 +47,13 @@
     <ClCompile Include="..\TheEngine\sources\Engine.cpp">
       <Filter>TheEngine\sources</Filter>
     </ClCompile>
+    <ClCompile Include="..\TheEngine\sources\IGfx.cpp">
+      <Filter>TheEngine\sources</Filter>
+    </ClCompile>
     <ClCompile Include="..\TheEngine\sources\SDLGfx.cpp">
       <Filter>TheEngine\sources</Filter>
     </ClCompile>
-    <ClCompile Include="..\TheEngine\sources\SDLProcessInput.cpp">
+    <ClCompile Include="..\TheEngine\sources\SDLInput.cpp">
       <Filter>TheEngine\sources</Filter>
     </ClCompile>
   </ItemGroup>

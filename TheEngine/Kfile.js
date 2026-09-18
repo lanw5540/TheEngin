@@ -9,12 +9,13 @@ project.addProvider = function(proj, isRoot=false){
         if(!isRoot){
             proj.addDefine("USE_SDL");
             proj.addIncludeDir(path.resolve("./sdl/include"));
-            //proj.addIncludeDir(path.resolve("./engine/sdl2_image/include"));
+            proj.addIncludeDir(path.resolve("./sdlImage/include"));
         }
         proj.addLib("../sdl/lib/SDL2");
         proj.addLib("../sdl/lib/SDL2main");
-        //proj.addLib("./engine/sdl2_image/lib/SDL2_image");
-        fs.copyFileSync("./sdl/lib/SDL2.dll","./Deployment/SDL2.dll")
+        proj.addLib("../sdl/lib/SDL2_image");
+        fs.copyFileSync("./sdl/lib/SDL2.dll","./Deployment/SDL2.dll");
+        fs.copyFileSync("./sdl/lib/SDL2_image.dll","./Deployment/SDL2_image.dll");
     }
 };
 project.kore = false;
