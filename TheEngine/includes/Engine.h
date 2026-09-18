@@ -6,9 +6,20 @@ namespace homer {
 
 	class Engine final{
 	public: 
+		//engin sigleton
+		static Engine* Get() {
+			static Engine* eng = nullptr;
+			if (eng == nullptr) {
+				eng = new Engine();
+			}
+			return eng;
+		}
+
 		bool Init(const char* title, int w, int h);
 		void Start();
+		const IGfx* Gfx() { return m_gfx; };// service on expose linterface jamais genre exemple SDLGfx
 	private:
+		Engine() = default;
 		void ProcessInput();
 		void Update(float dt);
 		void Render();

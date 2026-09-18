@@ -35,7 +35,7 @@ void homer::Engine::Start() {
 		//ProcessInput();
 		Update(dt);
 		Render();
-
+		
 		
 		elapsed = clock() - _start;
 		if (elapsed < msPerFrame) {

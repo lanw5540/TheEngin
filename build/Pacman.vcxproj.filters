@@ -1,68 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <ItemGroup>
-    <Filter Include="Pacman">
-      <UniqueIdentifier>{71682301-7469-4DC6-900F-D2C1BFD670FF}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Pacman\sources">
-      <UniqueIdentifier>{7901F947-70B3-4CD0-BF32-D2BC70EFD33F}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="TheEngine">
-      <UniqueIdentifier>{8348986D-5CC6-467D-932C-919EEC43DCE4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="TheEngine\includes">
-      <UniqueIdentifier>{F9CFDF4D-7CC6-436C-9EF1-B80FB4A9325D}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="TheEngine\sources">
-      <UniqueIdentifier>{48B01645-975E-4D17-8ACC-CFEB7CC8F312}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\TheEngine\includes\Color.h">
-      <Filter>TheEngine\includes</Filter>
-    </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\Engine.h">
-      <Filter>TheEngine\includes</Filter>
-    </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\IGfx.h">
-      <Filter>TheEngine\includes</Filter>
-    </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\IInput.h">
-      <Filter>TheEngine\includes</Filter>
-    </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\SDLGfx.h">
-      <Filter>TheEngine\includes</Filter>
-    </ClInclude>
-    <ClInclude Include="..\TheEngine\includes\SDLInput.h">
-      <Filter>TheEngine\includes</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="..\Pacman\sources\main.cpp">
-      <Filter>Pacman\sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\TheEngine\sources\Color.cpp">
-      <Filter>TheEngine\sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\TheEngine\sources\Engine.cpp">
-      <Filter>TheEngine\sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\TheEngine\sources\IGfx.cpp">
-      <Filter>TheEngine\sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\TheEngine\sources\SDLGfx.cpp">
-      <Filter>TheEngine\sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\TheEngine\sources\SDLInput.cpp">
-      <Filter>TheEngine\sources</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="resources.rc" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="icon.ico" />
-  </ItemGroup>
-  <ItemGroup>
-  </ItemGroup>
+	<ItemGroup>
+		<Filter Include="Pacman">
+			<UniqueIdentifier>{537C7570-0819-4581-BAE2-7E4E8A999E8E}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Pacman\sources">
+			<UniqueIdentifier>{1C4166A0-DD88-40DA-8C63-CB1C165DA3AE}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="TheEngine">
+			<UniqueIdentifier>{4244A416-7036-4164-B10D-758C2451DA36}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="TheEngine\includes">
+			<UniqueIdentifier>{3BB3F4EE-0A8E-4F90-B3E2-0E7DD1177507}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="TheEngine\sources">
+			<UniqueIdentifier>{BE463263-5F3A-4846-B6F1-3E015AA82269}</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="..\TheEngine\includes\Circle.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\Color.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\Engine.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\IGfx.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\IInput.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\IShape.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\SDLGfx.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+		<ClInclude Include="..\TheEngine\includes\SDLInput.h">
+			<Filter>TheEngine\includes</Filter>
+		</ClInclude>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="..\Pacman\sources\main.cpp">
+			<Filter>Pacman\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\Circle.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\Color.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\Engine.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\IGfx.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\SDLGfx.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+		<ClCompile Include="..\TheEngine\sources\SDLInput.cpp">
+			<Filter>TheEngine\sources</Filter>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
+	<ItemGroup>
+	</ItemGroup>
 </Project>

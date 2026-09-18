@@ -11,16 +11,19 @@ include_directories(
   "D:/WilliamL/EnginDeJeu/Homer/Pacman/includes/**"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes"
   "D:/WilliamL/EnginDeJeu/Homer/sdl/include"
-  "D:/WilliamL/EnginDeJeu/Homer/sdlImage/include"
+  "C:/Program Files (x86)/Visual Leak Detector/include"
 )
 set(SOURCE_FILES
   "D:/WilliamL/EnginDeJeu/Homer/Pacman/sources/main.cpp"
+  "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/Circle.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/Color.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/Engine.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/IGfx.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/IInput.h"
+  "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/IShape.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/SDLGfx.h"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/includes/SDLInput.h"
+  "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/Circle.cpp"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/Color.cpp"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/Engine.cpp"
   "D:/WilliamL/EnginDeJeu/Homer/TheEngine/sources/IGfx.cpp"
@@ -32,4 +35,5 @@ target_link_libraries(Pacman
   D:\WilliamL\EnginDeJeu\Homer\sdl\lib\SDL2
   D:\WilliamL\EnginDeJeu\Homer\sdl\lib\SDL2main
   D:\WilliamL\EnginDeJeu\Homer\sdl\lib\SDL2_image
+  C:\Program Files (x86)\Visual Leak Detector\lib\Win64\vld
 )
