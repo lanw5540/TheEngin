@@ -3,6 +3,7 @@
 
 class Circle :public IShape {
 public:
+	Circle(float centerX, float centerY, float radius);
 	virtual ~Circle() = default;
 
 	virtual void Draw() override;

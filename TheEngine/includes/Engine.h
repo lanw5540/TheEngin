@@ -18,22 +18,35 @@ namespace homer {
 		bool Init(const char* title, int w, int h);
 		void Start();
 		const IGfx* Gfx() { return m_gfx; };// service on expose linterface jamais genre exemple SDLGfx
+		const IInput& Input() { return *m_input; }
 	private:
 		Engine() = default;
+		~Engine() = default;
+
+		Engine(const Engine&) = delete;
+		Engine& operator=(const Engine&) = delete;
+
 		void ProcessInput();
 		void Update(float dt);
 		void Render();
 		void ShutDown();
 		void Exit();
-		void Sleep(float ms);
+		void NappingTime(float ms);
+
+		void MoveRect(float dt);
 	private:
 		float m_Fps = 60;
 		float msPerFrame;
-		float elapsed;
+		float elapsed = 0;
 		bool m_IsRunning = false;
 		bool m_IsInit = false;
 		
-		IGfx* m_gfx;
-		IInput* m_inputProcess;
+		IGfx* m_gfx = nullptr;
+		IInput* m_input = nullptr;
+
+		float m_rectX = 350.0f;
+		float m_rectY = 250.0f;
+		float m_rectSize = 100.0f;
+		float m_rectSpeed = 200.0f;
 	};
 }

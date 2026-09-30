@@ -1,13 +1,15 @@
-#include "SDL.h" // a enlever
 #include "time.h"
 #include "SDLGfx.h"
 #include "Engine.h"
 #include "SDLInput.h"
+#include "Color.h"
+#include <Windows.h>
 
 bool homer::Engine::Init(const char* title, int w, int h) {
-
+	
 	m_gfx = new SDLGfx();
-	m_inputProcess = new SDLInput();
+	
+	m_input = new SDLInput();
 	if (!m_gfx->Init(title, w, h)) {
 		return false;
 	}
@@ -18,6 +20,7 @@ bool homer::Engine::Init(const char* title, int w, int h) {
 }
 
 void homer::Engine::Start() {
+	
 	if (!m_IsInit) {
 		if (!Init("UnknowTitle", 800, 600)) {
 			return;
@@ -32,14 +35,14 @@ void homer::Engine::Start() {
 	while (m_IsRunning) {
 		clock_t _start = clock();
 		float dt = ((_start - _end) * 0.001f);
-		//ProcessInput();
+		ProcessInput();
 		Update(dt);
 		Render();
 		
 		
 		elapsed = clock() - _start;
 		if (elapsed < msPerFrame) {
-			Sleep(msPerFrame - elapsed);
+			NappingTime(msPerFrame - elapsed);
 		}
 		_end = _start;
 	}
@@ -47,49 +50,57 @@ void homer::Engine::Start() {
 }
 
 void homer::Engine::ProcessInput() {
-	/*SDL_Event _event;
-	while (SDL_PollEvent(&_event)) {
-		switch (_event.type) {
-		case SDL_QUIT:
-			Exit();
-			break;
-		}
-	}*/
+	m_input->Update();
+
+	if (m_input->IsQuitRequested()) {
+		Exit();
+	}
+
+	if (m_input->IsKeyDown(EKey::EKEY_ESCAPE)) {
+		Exit();
+	}
+
 }
+
 
 
 
 void homer::Engine::Update(float dt) {
-
+	MoveRect(dt);
 }
 
 void homer::Engine::Render() {
-	
-	/*SDL_SetRenderDrawColor(_renderer, 0, 0, 0, 255);
-	SDL_RenderClear(_renderer);
-	SDL_Rect get_rekt = { 0 };
-		get_rekt.x = 42;
-		get_rekt.y = 420;
-		get_rekt.w = 100;
-		get_rekt.h = 100;
-		
-		SDL_SetRenderDrawColor(_renderer, 255, 0, 0, 255);
+	m_gfx->SetColor(Color::Black);
+	m_gfx->Clear();
+	m_gfx->FillRect(m_rectX, m_rectY, m_rectSize, m_rectSize, Color::Red);
 
-		SDL_RenderDrawRect(_renderer, &get_rekt);
-		SDL_RenderPresent(_renderer);*/
+	m_gfx->Present();
+	
 }
 
 void homer::Engine::ShutDown() {
 	m_gfx->Shutdown();
 	delete m_gfx;
 	m_gfx = nullptr;
+
 }
 
 void homer::Engine::Exit(){
 	m_IsRunning = false;
 }
 
-void homer::Engine::Sleep(float ms) {
-	SDL_Delay(ms);
+void homer::Engine::NappingTime(float ms) {
+	if (ms <= 0.0f) {
+		return;
+	}
+	::Sleep(static_cast<DWORD>(ms));
+}
+
+void homer::Engine::MoveRect(float dt){
+	const float _distance = m_rectSpeed * dt;
+	if (m_input->IsKeyDown(EKey::EKEY_LEFT)) { m_rectX -= _distance; }
+	if (m_input->IsKeyDown(EKey::EKEY_RIGHT)) { m_rectX += _distance; }
+	if (m_input->IsKeyDown(EKey::EKEY_UP)) { m_rectY -= _distance; }
+	if (m_input->IsKeyDown(EKey::EKEY_DOWN)) { m_rectY += _distance; }
 }
 
