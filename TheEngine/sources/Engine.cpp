@@ -3,16 +3,28 @@
 #include "Engine.h"
 #include "SDLInput.h"
 #include "Color.h"
+#include "ConsoleLogger.h"
+#include "FileLogger.h"
 #include <Windows.h>
 
+
 bool homer::Engine::Init(const char* title, int w, int h) {
-	
+#ifdef _DEBUG
+	m_logger = new ConsoleLogger();
+#else
+	m_logger = new FileLogger("Engine.log");
+#endif
+	m_logger->Init();
 	m_gfx = new SDLGfx();
 	
 	m_input = new SDLInput();
+
 	if (!m_gfx->Init(title, w, h)) {
+		m_logger->Error("GFX Non initialiser");
+		ShutDown();
 		return false;
 	}
+	m_logger->Log("Init reussi");
 
 
 	m_IsInit = true;
@@ -56,10 +68,12 @@ void homer::Engine::ProcessInput() {
 		Exit();
 	}
 
+#ifdef _DEBUG
+	
 	if (m_input->IsKeyDown(EKey::EKEY_ESCAPE)) {
 		Exit();
 	}
-
+#endif
 }
 
 
@@ -79,10 +93,21 @@ void homer::Engine::Render() {
 }
 
 void homer::Engine::ShutDown() {
-	m_gfx->Shutdown();
-	delete m_gfx;
-	m_gfx = nullptr;
-
+	if (m_gfx != nullptr) {
+		m_gfx->Shutdown();
+		delete m_gfx;
+		m_gfx = nullptr;
+	}
+	if (m_input != nullptr) {
+		delete m_input;
+		m_input = nullptr;
+	}
+	if (m_logger != nullptr) {
+		m_logger->Log("MoteurFermer");
+		m_logger->Shutdown();
+		delete m_logger;
+		m_logger = nullptr;
+	}
 }
 
 void homer::Engine::Exit(){

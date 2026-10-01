@@ -77,3 +77,11 @@ void homer::SDLGfx::FillRect(float x, float y, float w, float h, const Color& co
 	};
 	SDL_RenderFillRect(m_renderer, &_rect);
 }
+
+void homer::SDLGfx::DrawTexture(float x, float y, float w, float h, const char* filepath){
+
+}
+
+void homer::SDLGfx::DrawText(float x, float y, float w, float h, const char* texte){
+
+}

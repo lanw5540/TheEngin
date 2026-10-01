@@ -1,6 +1,7 @@
 #pragma once
 #include "IGfx.h"
 #include "IInput.h"
+#include "ILogger.h"
 
 namespace homer {
 
@@ -19,6 +20,7 @@ namespace homer {
 		void Start();
 		const IGfx* Gfx() { return m_gfx; };// service on expose linterface jamais genre exemple SDLGfx
 		const IInput& Input() { return *m_input; }
+		const ILogger& Logger() { return *m_logger; }
 	private:
 		Engine() = default;
 		~Engine() = default;
@@ -43,6 +45,7 @@ namespace homer {
 		
 		IGfx* m_gfx = nullptr;
 		IInput* m_input = nullptr;
+		ILogger* m_logger = nullptr;
 
 		float m_rectX = 350.0f;
 		float m_rectY = 250.0f;
