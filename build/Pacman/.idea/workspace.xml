@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="RunManager" selected="Application.ShaderTest">
-    <configuration default="false" name="ShaderTest" type="CMakeRunConfiguration" factoryName="Application" WORKING_DIR="D:\WilliamL\EnginDeJeu\Homer\Deployment" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Pacman" TARGET_NAME="Pacman" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Pacman" RUN_TARGET_NAME="Pacman">
-      <envs />
-      <method />
-    </configuration>
-  </component>
-</project>
