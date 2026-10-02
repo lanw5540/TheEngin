@@ -34,6 +34,10 @@ namespace homer {
 		void Render();
 		void ShutDown();
 		void Exit();
+		/// <summary>
+		/// Reduit la vitesse du programme
+		/// </summary>
+		/// <param name="ms"></param>
 		void NappingTime(float ms);
 
 		void MoveRect(float dt);

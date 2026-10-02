@@ -2,8 +2,8 @@
 #include "IAudioFX.h"
 #include <unordered_map>
 
-	struct Mix_Music;
-	struct Mix_Chunk;
+struct Mix_Music;
+struct Mix_Chunk;
 
 namespace homer {
 	class SDLAudioFX final : public IAudioFX {
