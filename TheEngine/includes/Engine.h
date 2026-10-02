@@ -2,6 +2,7 @@
 #include "IGfx.h"
 #include "IInput.h"
 #include "ILogger.h"
+#include "IAudioFX.h"
 
 namespace homer {
 
@@ -20,7 +21,7 @@ namespace homer {
 		void Start();
 		const IGfx* Gfx() { return m_gfx; };// service on expose linterface jamais genre exemple SDLGfx
 		const IInput& Input() { return *m_input; }
-		const ILogger& Logger() { return *m_logger; }
+		ILogger& Logger() { return *m_logger; }
 	private:
 		Engine() = default;
 		~Engine() = default;
@@ -37,15 +38,22 @@ namespace homer {
 
 		void MoveRect(float dt);
 	private:
-		float m_Fps = 60;
-		float msPerFrame;
-		float elapsed = 0;
-		bool m_IsRunning = false;
-		bool m_IsInit = false;
+		float m_fps = 60;
+		float msPerFrame = 0.0f;
+		float elapsed = 0.0f;
+		bool m_isRunning = false;
+		bool m_isInit = false;
 		
 		IGfx* m_gfx = nullptr;
 		IInput* m_input = nullptr;
 		ILogger* m_logger = nullptr;
+		IAudioFX* m_audio = nullptr;
+		size_t m_fontId = 0;
+
+		size_t m_musicId = 0;
+		size_t m_sfxId = 0;
+		size_t m_pacmanId = 0;
+		bool m_wasSpaceDown = false;
 
 		float m_rectX = 350.0f;
 		float m_rectY = 250.0f;

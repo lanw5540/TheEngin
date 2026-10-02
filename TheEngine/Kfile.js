@@ -11,14 +11,19 @@ project.addProvider = function(proj, isRoot=false){
             proj.addDefine("USE_SDL");
             proj.addIncludeDir(path.resolve("./sdl/include"));
             proj.addIncludeDir(path.resolve(progx86 +"/Visual Leak Detector/include"));
+            
             //console.log(path.resolve("progx86+/Visual Leak Detector/include");
         }
         proj.addLib("../sdl/lib/SDL2");
         proj.addLib("../sdl/lib/SDL2main");
         proj.addLib("../sdl/lib/SDL2_image");
+        proj.addLib("../sdl/lib/SDL2_ttf");
+        proj.addLib("../sdl/lib/SDL2_mixer");
         proj.addLib(path.resolve(progx86 +"/Visual Leak Detector/lib/Win64/vld"));
         fs.copyFileSync("./sdl/lib/SDL2.dll","./Deployment/SDL2.dll");
         fs.copyFileSync("./sdl/lib/SDL2_image.dll","./Deployment/SDL2_image.dll");
+        fs.copyFileSync("./sdl/lib/SDL2_ttf.dll","./Deployment/SDL2_ttf.dll");
+        fs.copyFileSync("./sdl/lib/SDL2_mixer.dll","./Deployment/SDL2_mixer.dll");
     }
 };
 project.kore = false;

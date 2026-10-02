@@ -11,12 +11,12 @@ namespace homer {
 		virtual void GetMousePosition(int* x, int* y) const override;
 	protected:
 		virtual void Update() override;
-		virtual bool IsQuitRequested() const override { return m_QuitRequested; }
+		virtual bool IsQuitRequested() const override { return m_quitRequested; }
 	private:
-		const unsigned char* m_KeyStates = nullptr;
-		int m_MouseX = 0;
-		int m_MouseY = 0;
-		bool m_MouseStates[3]{ false, false, false };
-		bool m_QuitRequested = false;
+		const unsigned char* m_keyStates = nullptr;
+		int m_mouseX = 0;
+		int m_mouseY = 0;
+		bool m_mouseStates[3]{ false, false, false };
+		bool m_quitRequested = false;
 	};
 }
