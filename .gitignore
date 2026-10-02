@@ -1,4 +1,6 @@
-# x64/
-# *.vcxproj
-# # build/**
-# #Deployment/
+x64/
+*.vcxproj
+build/**
+Deployment/**
+!Deployment/assets
+!Deployment/assets/**
