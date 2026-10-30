@@ -6,7 +6,7 @@
 class Scene :public IScene {
 public:
 
-	void Load(std::string& scene) override;
-	void Register(const std::string& name, IScene* scene);
+	/*void Load(std::string& scene) override;
+	void Register(const std::string& name, IScene* scene);*/
 
 };
