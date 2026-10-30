@@ -13,7 +13,7 @@ void World::Draw(){
 }
 
 void World::Add(Entity* entity){
-	m_EntityInWorld.push_back(entity);
+	m_EntityInWorld.emplace_back(entity);
 	m_EntityMap.emplace(entity->GetName(), entity);
 }
 
@@ -29,4 +29,23 @@ Entity* World::Find(const std::string& name){
 		}
 	}
 	return nullptr;
+}
+
+void World::Load(const std::string& scene){
+	if (m_scenes.count(scene) > 0) {
+		Unload();
+		m_currentScene = m_scenes[scene];
+		m_currentScene->Load();
+	}
+}
+
+void World::Unload(){
+	if (m_currentScene != nullptr) {
+		for (auto entity : m_EntityInWorld) {
+			entity->Destroy();
+			delete entity;
+		}
+		m_EntityInWorld.clear();
+		m_EntityMap.clear();
+	}
 }

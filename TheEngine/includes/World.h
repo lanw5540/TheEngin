@@ -1,5 +1,6 @@
 #pragma once
 #include "WorldService.h"
+#include "IScene.h"
 #include <map>
 
 
@@ -14,7 +15,14 @@ private:
 
 	virtual Entity* Find(const std::string& name) override;
 
+	virtual void Load(const std::string& scene) override;
+	virtual void Unload() override;
+
 	std::vector<Entity*> m_EntityInWorld;
 
 	std::map<std::string, Entity*> m_EntityMap;
+
+	IScene* m_currentScene = nullptr;
+
+	std::map<std::string, IScene*> m_scenes;
 };

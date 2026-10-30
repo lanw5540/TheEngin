@@ -14,5 +14,7 @@ private:
 	
 	virtual Entity* Find(const std::string& name) = 0;
 
+	virtual void Load(const std::string& scene) = 0;
+	virtual void Unload() = 0;
 	std::vector<Entity*> m_EntityInWorld;
 };

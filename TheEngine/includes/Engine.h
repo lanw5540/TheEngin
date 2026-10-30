@@ -3,6 +3,9 @@
 #include "IInput.h"
 #include "ILogger.h"
 #include "IAudioFX.h"
+#include "IScene.h"
+#include <vector>
+#include "World.h"
 
 namespace homer {
 
@@ -53,6 +56,10 @@ namespace homer {
 		ILogger* m_logger = nullptr;
 		IAudioFX* m_audio = nullptr;
 		size_t m_fontId = 0;
+
+		std::vector<World*> m_worlds;
+		
+		
 
 		size_t m_musicId = 0;
 		size_t m_sfxId = 0;
