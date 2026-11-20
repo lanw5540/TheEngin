@@ -4,6 +4,7 @@
 #include "SDL_image.h"
 #include "SDL_ttf.h"
 #include "Engine.h"
+#include <cmath>
 
 bool homer::SDLGfx::Init(const char* title, int w, int h) {
 	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) {
@@ -37,6 +38,19 @@ bool homer::SDLGfx::Init(const char* title, int w, int h) {
 }
 
 void homer::SDLGfx::Shutdown() {
+	for (auto& pair : m_textureCache) {
+		if (pair.second != nullptr) {
+			SDL_DestroyTexture(pair.second);
+		}
+	}
+	m_textureCache.clear();
+
+	for (auto& pair : m_fontCache) {
+		if (pair.second != nullptr) {
+			TTF_CloseFont(pair.second);
+		}
+	}
+	m_fontCache.clear();
 
 	if (m_renderer != nullptr) {
 		SDL_DestroyRenderer(m_renderer);
@@ -46,8 +60,6 @@ void homer::SDLGfx::Shutdown() {
 		SDL_DestroyWindow(m_window);
 		m_window = nullptr;
 	}
-	m_textureCache.clear();
-	m_fontCache.clear();
 	TTF_Quit();
 
 	SDL_Quit();
@@ -94,6 +106,21 @@ void homer::SDLGfx::FillRect(float x, float y, float w, float h, const Color& co
 void homer::SDLGfx::DrawLine(float x1, float y1, float x2, float y2, const Color& color){
 	SetColor(color);
 	SDL_RenderDrawLine(m_renderer, static_cast<int>(x1), static_cast<int>(y1), static_cast<int>(x2), static_cast<int>(y2));
+}
+
+void homer::SDLGfx::DrawPoint(float x, float y, const Color& color) {
+	SetColor(color);
+	SDL_RenderDrawPoint(m_renderer, static_cast<int>(x), static_cast<int>(y));
+}
+
+void homer::SDLGfx::DrawCircle(float x, float y, float r, const Color& color) {
+	double angle = 0.0;
+	while (angle < 6.3) {
+		const float tx = static_cast<float>(x + r * std::cos(angle));
+		const float ty = static_cast<float>(y + r * std::sin(angle));
+		DrawPoint(tx, ty, color);
+		angle += 0.01;
+	}
 }
 
 size_t homer::SDLGfx::LoadTexture(const std::string& filename){

@@ -1,5 +1,7 @@
+#include "Engine.h"
+#include "MenuScene.h"
+#include "GameScene.h"
 
-#include "Engine.h" 
 #ifdef _WIN32
 
 #ifdef _DEBUG
@@ -10,13 +12,18 @@
 #define VC_EXTRALEAN
 #include <windows.h>
 
-INT WINAPI WinMain(_In_ HINSTANCE,_In_opt_ HINSTANCE,_In_ PSTR, _In_ INT){
+INT WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PSTR, _In_ INT) {
 #else
 int main(int argc, char** argv) {
 #endif
 	homer::Engine* eng = homer::Engine::Get();
-	eng->Init("Pacman",800,600);
-	eng->Start();
+	if (eng->Init("Pacman", 800, 608)) {
+		
+		eng->World().Register("Menu", new pacman::MenuScene());
+		eng->World().Register("Game", new pacman::GameScene());
+		eng->World().Load("Menu");
+		eng->Start();
+	}
 
 	return 0;
 }

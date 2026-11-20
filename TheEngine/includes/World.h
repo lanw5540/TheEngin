@@ -1,28 +1,48 @@
 #pragma once
 #include "WorldService.h"
-#include "IScene.h"
 #include <map>
+#include <string>
+#include <vector>
 
+namespace homer {
+	/// <summary>
+	/// Implémentation concrète du service World gérant le cycle de vie des entités et des scènes.
+	/// </summary>
+	class World final : public WorldService {
+	public:
+		World() = default;
+		virtual ~World();
 
-class World :public WorldService {
-public:
-	virtual void Update(float dt) override;
-	virtual void Draw() override;
-private:
+		virtual Entity* Create(const std::string& name) override;
+		virtual void Add(Entity* entity) override;
+		virtual void Remove(Entity* entity) override;
+		virtual Entity* Find(const std::string& name) override;
 
-	virtual void Add(Entity* entity) override;
-	virtual void Remove(Entity* entity) override;
+		virtual void Register(const std::string& name, BaseScene* scene) override;
+		virtual void Load(const std::string& scene) override;
+		virtual void Unload() override;
 
-	virtual Entity* Find(const std::string& name) override;
+	protected:
+		virtual void Update(float dt) override;
+		virtual void Draw() override;
+		virtual void Shutdown() override;
 
-	virtual void Load(const std::string& scene) override;
-	virtual void Unload() override;
+	private:
+		void ProcessPendingAdds();
+		void ProcessPendingRemoves();
+		void LoadImmediate(const std::string& scene);
 
-	std::vector<Entity*> m_EntityInWorld;
+		std::vector<Entity*> m_entityInWorld;
+		std::map<std::string, Entity*> m_entityMap;
 
-	std::map<std::string, Entity*> m_EntityMap;
+		std::vector<Entity*> m_toAdd;
+		std::vector<Entity*> m_toRemove;
 
-	IScene* m_currentScene = nullptr;
+		BaseScene* m_currentScene = nullptr;
+		std::map<std::string, BaseScene*> m_scenes;
 
-	std::map<std::string, IScene*> m_scenes;
-};
+		bool m_isUpdating = false;
+		bool m_hasPendingScene = false;
+		std::string m_pendingScene;
+	};
+}

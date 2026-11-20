@@ -18,6 +18,8 @@ namespace homer {
 		virtual void DrawRect(float x, float y, float w, float h, const Color& color) override;
 		virtual void FillRect(float x, float y, float w, float h, const Color& color) override;
 		virtual void DrawLine(float x1, float y1, float x2, float y2, const Color& color) override;
+		virtual void DrawPoint(float x, float y, const Color& color) override;
+		virtual void DrawCircle(float x, float y, float r, const Color& color) override;
 		virtual size_t LoadTexture(const std::string& filename) override;
 		virtual void DrawTexture(size_t id, const RectI& src, const RectF& dst, double angle, const Flip& flip, const Color& color) override;
 		virtual void DrawTexture(size_t id, const RectF& dst, const Color& color) override;

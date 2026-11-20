@@ -3,28 +3,33 @@
 #include "IInput.h"
 #include "ILogger.h"
 #include "IAudioFX.h"
-#include "IScene.h"
-#include <vector>
-#include "World.h"
+#include "WorldService.h"
+#include "ICollision.h"
 
 namespace homer {
 
-	class Engine final{
-	public: 
-		//engin sigleton
+	/// <summary>
+	/// Classe principale du moteur de jeu (Singleton) exposant les services.
+	/// </summary>
+	class Engine final {
+	public:
+		/// <summary>Retourne l'instance unique de l'engin.</summary>
 		static Engine* Get() {
-			static Engine* eng = nullptr;
-			if (eng == nullptr) {
-				eng = new Engine();
-			}
-			return eng;
+			static Engine eng;
+			return &eng;
 		}
 
 		bool Init(const char* title, int w, int h);
 		void Start();
-		const IGfx* Gfx() { return m_gfx; };// service on expose linterface jamais genre exemple SDLGfx
-		const IInput& Input() { return *m_input; }
+		void Exit();
+
+		IGfx& Gfx() { return *m_gfx; }
+		const IInput& Input() const { return *m_input; }
 		ILogger& Logger() { return *m_logger; }
+		IAudioFX& Audio() { return *m_audio; }
+		WorldService& World() { return *m_world; }
+		ICollision& Collision() { return *m_collision; }
+
 	private:
 		Engine() = default;
 		~Engine() = default;
@@ -36,39 +41,23 @@ namespace homer {
 		void Update(float dt);
 		void Render();
 		void ShutDown();
-		void Exit();
 		/// <summary>
-		/// Reduit la vitesse du programme
+		/// Réduit la vitesse du programme afin de respecter le nombre d'images par seconde cible.
 		/// </summary>
-		/// <param name="ms"></param>
 		void NappingTime(float ms);
 
-		void MoveRect(float dt);
 	private:
-		float m_fps = 60;
+		float m_fps = 60.0f;
 		float msPerFrame = 0.0f;
 		float elapsed = 0.0f;
 		bool m_isRunning = false;
 		bool m_isInit = false;
-		
+
 		IGfx* m_gfx = nullptr;
 		IInput* m_input = nullptr;
 		ILogger* m_logger = nullptr;
 		IAudioFX* m_audio = nullptr;
-		size_t m_fontId = 0;
-
-		std::vector<World*> m_worlds;
-		
-		
-
-		size_t m_musicId = 0;
-		size_t m_sfxId = 0;
-		size_t m_pacmanId = 0;
-		bool m_wasSpaceDown = false;
-
-		float m_rectX = 350.0f;
-		float m_rectY = 250.0f;
-		float m_rectSize = 100.0f;
-		float m_rectSpeed = 200.0f;
+		WorldService* m_world = nullptr;
+		ICollision* m_collision = nullptr;
 	};
 }

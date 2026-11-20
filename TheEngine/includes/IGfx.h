@@ -6,8 +6,8 @@ namespace homer {
 	class Color;
 
 	struct Flip {
-		bool h;
-		bool v;
+		bool h = false;
+		bool v = false;
 	};
 
 	struct RectI {
@@ -34,6 +34,8 @@ namespace homer {
 		virtual void DrawRect(float x, float y, float w, float h, const Color& color) = 0;
 		virtual void FillRect(float x, float y, float w, float h, const Color& color) = 0;
 		virtual void DrawLine(float x1, float y1, float x2, float y2, const Color& color) = 0;
+		virtual void DrawPoint(float x, float y, const Color& color) = 0;
+		virtual void DrawCircle(float x, float y, float r, const Color& color) = 0;
 		virtual size_t LoadTexture(const std::string& filename) = 0;
 		/// <summary>
 		/// Dessine une texture à l'écran en utilisant l'identifiant de texture spécifié, la source et la destination des rectangles, l'angle de rotation, le retournement et la couleur.

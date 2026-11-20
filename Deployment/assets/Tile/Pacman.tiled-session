@@ -1,0 +1,57 @@
+{
+    "activeFile": "Level.tmx",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "fileStates": {
+        "01.tsx": {
+            "scaleInDock": 0.33,
+            "scaleInEditor": 1
+        },
+        "02.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Level.tmx": {
+            "scale": 0.817,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 411.87270501835985,
+                "y": 304.1615667074663
+            }
+        },
+        "MainMenu.tmx": {
+            "scale": 0.8075,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 416.71826625387007,
+                "y": 304.0247678018576
+            }
+        },
+        "Pacman_Asset.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        }
+    },
+    "last.imagePath": "C:/Users/willi/OneDrive/Documents/College/ProgAvance3/TheEngin/Deployment/assets/image/kenney_1-bit-platformer-pack/Tilemap",
+    "map.height": 19,
+    "map.lastUsedFormat": "tmx",
+    "map.width": 25,
+    "openFiles": [
+        "MainMenu.tmx",
+        "01.tsx",
+        "02.tsx",
+        "Level.tmx"
+    ],
+    "project": "Pacman.tiled-project",
+    "recentFiles": [
+        "MainMenu.tmx",
+        "01.tsx",
+        "02.tsx",
+        "Level.tmx",
+        "Pacman_Asset.tsx"
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.transparentColor": "#000000",
+    "tileset.useTransparentColor": true
+}
