@@ -75,6 +75,10 @@ bool homer::CollisionService::IsCollidingWithMap(float x, float y, float w, floa
 		return false;
 	}
 
+	// Convertit en coordonnées locales à la carte (la carte peut être décalée à l'écran)
+	x -= m_tilemap->GetOffsetX();
+	y -= m_tilemap->GetOffsetY();
+
 	const TLayer* layer = m_tilemap->GetLayer(m_collisionLayer);
 	if (layer == nullptr || layer->empty()) {
 		return false;

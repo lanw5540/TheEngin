@@ -17,7 +17,7 @@ INT WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PSTR, _In_ INT) {
 int main(int argc, char** argv) {
 #endif
 	homer::Engine* eng = homer::Engine::Get();
-	if (eng->Init("Pacman", 800, 608)) {
+	if (eng->Init("Pacman", 800, 620)) {
 		
 		eng->World().Register("Menu", new pacman::MenuScene());
 		eng->World().Register("Game", new pacman::GameScene());

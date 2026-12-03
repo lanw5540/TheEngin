@@ -1,5 +1,5 @@
 {
-    "activeFile": "Level.tmx",
+    "activeFile": "Maze.tmx",
     "expandedProjectPaths": [
         "."
     ],
@@ -16,7 +16,7 @@
             "scale": 0.817,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 411.87270501835985,
+                "x": 418.6046511627907,
                 "y": 304.1615667074663
             }
         },
@@ -24,34 +24,53 @@
             "scale": 0.8075,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 416.71826625387007,
-                "y": 304.0247678018576
+                "x": 400,
+                "y": 302.78637770897836
+            }
+        },
+        "Maze.tmx": {
+            "scale": 2.7312499999999997,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 107.27688787185355,
+                "y": 123.93592677345539
             }
         },
         "Pacman_Asset.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "monochrome_tilemap.tsx": {
             "scaleInDock": 1,
             "scaleInEditor": 1
         }
     },
-    "last.imagePath": "C:/Users/willi/OneDrive/Documents/College/ProgAvance3/TheEngin/Deployment/assets/image/kenney_1-bit-platformer-pack/Tilemap",
-    "map.height": 19,
+    "last.imagePath": "C:/Users/willi/OneDrive/Documents/College/ProgAvance3/TheEngin/Deployment/assets/image",
+    "map.height": 31,
     "map.lastUsedFormat": "tmx",
-    "map.width": 25,
+    "map.tileHeight": 8,
+    "map.tileWidth": 8,
+    "map.width": 28,
     "openFiles": [
-        "MainMenu.tmx",
-        "01.tsx",
-        "02.tsx",
-        "Level.tmx"
+        "Pacman_Asset.tsx",
+        "Maze.tmx"
     ],
     "project": "Pacman.tiled-project",
     "recentFiles": [
-        "MainMenu.tmx",
-        "01.tsx",
-        "02.tsx",
         "Level.tmx",
-        "Pacman_Asset.tsx"
+        "Pacman_Asset.tsx",
+        "Maze.tmx",
+        "MainMenu.tmx",
+        "monochrome_tilemap.tsx",
+        "01.tsx",
+        "02.tsx"
     ],
     "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 8,
+        "width": 8
+    },
     "tileset.transparentColor": "#000000",
-    "tileset.useTransparentColor": true
+    "tileset.useTransparentColor": false
 }

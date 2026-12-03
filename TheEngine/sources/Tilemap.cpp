@@ -1,5 +1,6 @@
 #include "Tilemap.h"
 #include "ILogger.h"
+#include "Entity.h"
 #include <fstream>
 #include <sstream>
 
@@ -141,13 +142,23 @@ void homer::Tilemap::DrawLayer(const TLayer& layer) const {
 	}
 }
 
+float homer::Tilemap::GetOffsetX() const {
+	return (m_entity != nullptr) ? m_entity->GetX() : 0.0f;
+}
+
+float homer::Tilemap::GetOffsetY() const {
+	return (m_entity != nullptr) ? m_entity->GetY() : 0.0f;
+}
+
 void homer::Tilemap::DrawTile(int tileIndex, int gridX, int gridY) const {
 	const RectI& src = m_tileset[static_cast<size_t>(tileIndex)];
+	const int tileW = GetTileWidth();
+	const int tileH = GetTileHeight();
 	const RectF dst = {
-		static_cast<float>(gridX * m_tileWidth),
-		static_cast<float>(gridY * m_tileHeight),
-		static_cast<float>(m_tileWidth),
-		static_cast<float>(m_tileHeight)
+		GetOffsetX() + static_cast<float>(gridX * tileW),
+		GetOffsetY() + static_cast<float>(gridY * tileH),
+		static_cast<float>(tileW),
+		static_cast<float>(tileH)
 	};
 	Gfx().DrawTexture(m_tilesetTexture, src, dst, 0.0, Flip(), Color::White);
 }

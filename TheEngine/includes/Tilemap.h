@@ -38,8 +38,17 @@ namespace homer {
 		// Accesseurs utiles pour la détection de collisions sur un calque
 		bool HasLayer(const std::string& layerName) const;
 		const TLayer* GetLayer(const std::string& layerName) const;
-		int GetTileWidth() const { return m_tileWidth; }
-		int GetTileHeight() const { return m_tileHeight; }
+
+		/// <summary>Définit le facteur d'agrandissement des tuiles à l'affichage (et pour les collisions).</summary>
+		void SetScale(float scale) { m_scale = (scale > 0.0f) ? scale : 1.0f; }
+
+		/// <summary>Taille d'une tuile à l'écran (en pixels, après agrandissement).</summary>
+		int GetTileWidth() const { return static_cast<int>(m_tileWidth * m_scale); }
+		int GetTileHeight() const { return static_cast<int>(m_tileHeight * m_scale); }
+
+		/// <summary>Position de la carte à l'écran (position de l'entité qui la possède).</summary>
+		float GetOffsetX() const;
+		float GetOffsetY() const;
 		int GetMapWidth() const { return m_mapWidth; }
 		int GetMapHeight() const { return m_mapHeight; }
 
@@ -57,6 +66,7 @@ namespace homer {
 
 		int m_tileWidth = 32;
 		int m_tileHeight = 32;
+		float m_scale = 1.0f;
 		int m_mapWidth = 0;
 		int m_mapHeight = 0;
 	};
