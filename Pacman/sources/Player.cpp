@@ -36,8 +36,8 @@ void pacman::Player::Start() {
 		m_animation->Stop();
 	}
 
-	m_musicId = Audio().LoadMusic("assets/audio/BackgroundMusic.mp3");
-	Audio().SetVolume(50);
+	m_musicId = Audio().LoadMusic("assets/audio/MusicBackground.mp3");
+	Audio().SetVolume(30);
 	Audio().PlayMusic(m_musicId);
 
 	Logger().Log("Player demarre");
@@ -54,7 +54,7 @@ void pacman::Player::Update(float dt) {
 }
 
 void pacman::Player::Destroy() {
-	Audio().StopMusic();
+	//Audio().StopMusic();
 }
 
 void pacman::Player::ReadInput() {

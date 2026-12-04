@@ -29,6 +29,8 @@ namespace pacman {
 		
 		bool TryAlignForTurn(float dirX, float dirY, float step);
 
+		
+
 		homer::Animation* m_animation = nullptr;
 		float m_speed = 120.0f;
 

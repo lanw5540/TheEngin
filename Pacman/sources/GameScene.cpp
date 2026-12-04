@@ -2,6 +2,7 @@
 #include "Entity.h"
 #include "Tilemap.h"
 #include "Player.h"
+#include "BallController.h"
 #include "SceneSwitcher.h"
 #include "TextComponent.h"
 #include "Color.h"
@@ -28,6 +29,14 @@ void pacman::GameScene::Load() {
 	tilemap->SetScale(MAZE_SCALE);
 	tilemap->LoadFromTMX("assets/Tile/Maze.tmx");
 	Collision().SetTilemap(tilemap, "Wall");
+	
+	tilemap->SetLayerVisible("BallLocation", false);
+
+	
+	homer::Entity* ballsEntity = Instantiate("Balls");
+	BallController* balls = ballsEntity->AddComponent<BallController>("Player");
+	balls->AddPrototype("Ball", homer::RectI{ 16, 8, 8, 8 }, static_cast<float>(TILE_SIZE), 10);
+	balls->SpawnFromLayer(*tilemap, "BallLocation", "Ball");
 	
 
 	//Pacman
