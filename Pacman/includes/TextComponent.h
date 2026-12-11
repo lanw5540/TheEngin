@@ -22,6 +22,8 @@ namespace pacman {
 
 		void SetText(const std::string& text) { m_text = text; }
 		void SetBackground(bool enabled, const homer::Color& bgColor = homer::Color(0, 0, 0, 180));
+		/// <summary>Centre le texte horizontalement dans la largeur donnée au Start.</summary>
+		void CenterHorizontally(float areaWidth) { m_areaWidth = areaWidth; }
 
 		virtual void Start() override;
 		virtual void Draw() override;
@@ -35,5 +37,6 @@ namespace pacman {
 
 		bool m_hasBackground = false;
 		homer::Color m_bgColor = homer::Color(0, 0, 0, 180);
+		float m_areaWidth = 0.0f;
 	};
 }

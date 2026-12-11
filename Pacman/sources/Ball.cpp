@@ -8,7 +8,7 @@ pacman::Ball::Ball(homer::Entity* parent, const homer::RectI& source, float size
 	m_source(source),
 	m_size(size),
 	m_points(points),
-	m_soundId(0){
+	m_soundId(0) {
 	if (m_entity != nullptr) {
 		m_entity->SetSize(m_size, m_size);
 
@@ -16,7 +16,6 @@ pacman::Ball::Ball(homer::Entity* parent, const homer::RectI& source, float size
 		sprite->SetSource(m_source);
 
 		m_soundId = Audio().LoadSound("assets/audio/CoinPickup.mp3");
-		
 	}
 }
 
@@ -31,7 +30,7 @@ void pacman::Ball::Collect() {
 	if (m_collected) {
 		return;
 	}
-	
+
 	m_collected = true;
 	OnCollected.Invoke(this);
 	Audio().PlaySFX(m_soundId, 0);

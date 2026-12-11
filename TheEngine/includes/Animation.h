@@ -30,6 +30,8 @@ namespace homer {
 		void Play(const std::string& name, bool loop);
 		/// <summary>Arrête l'animation en cours.</summary>
 		void Stop();
+		/// <summary>Vrai tant qu'un clip est en lecture (faux à la fin d'un clip non bouclé).</summary>
+		bool IsPlaying() const { return m_isPlaying; }
 
 		virtual void Update(float dt) override;
 

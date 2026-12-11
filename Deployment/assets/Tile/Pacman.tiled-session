@@ -1,5 +1,5 @@
 {
-    "activeFile": "MainMenu.tmx",
+    "activeFile": "Maze.tmx",
     "expandedProjectPaths": [
         "."
     ],
@@ -24,15 +24,15 @@
             "scale": 0.8075,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 400.00000000000006,
-                "y": 302.78637770897836
+                "x": 388.85448916408666,
+                "y": 304.02476780185765
             }
         },
         "Maze.tmx": {
             "scale": 2.7312499999999997,
-            "selectedLayer": 1,
+            "selectedLayer": 6,
             "viewCenter": {
-                "x": 124.66819221967964,
+                "x": 124.48512585812361,
                 "y": 123.93592677345539
             }
         },
@@ -70,10 +70,10 @@
     "project": "Pacman.tiled-project",
     "recentFiles": [
         "Pacman_Asset.tsx",
-        "Maze.tmx",
         "yellow.tsx",
         "PacMan.tsx",
         "MainMenu.tmx",
+        "Maze.tmx",
         "Level.tmx",
         "monochrome_tilemap.tsx",
         "01.tsx",

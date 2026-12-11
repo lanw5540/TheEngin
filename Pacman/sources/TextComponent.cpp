@@ -23,6 +23,12 @@ void pacman::TextComponent::SetBackground(bool enabled, const homer::Color& bgCo
 
 void pacman::TextComponent::Start() {
 	m_fontId = Gfx().LoadFont(m_fontPath, m_fontSize);
+	if (m_areaWidth > 0.0f && m_entity != nullptr && m_fontId != 0) {
+		int width = 0;
+		int height = 0;
+		Gfx().GetTextSize(m_text, m_fontId, &width, &height);
+		m_entity->SetX((m_areaWidth - static_cast<float>(width)) * 0.5f);
+	}
 }
 
 void pacman::TextComponent::Draw() {
